@@ -1,0 +1,153 @@
+import { CrmData } from './types';
+import { addDays, todayISO, uid } from './logic';
+
+// A little realistic Canberra sample data so the app demonstrates its value on
+// first launch. Cleared the moment the user adds/edits their own records.
+export const makeSeed = (): CrmData => {
+  const c1 = uid();
+  const c2 = uid();
+  const c3 = uid();
+  const c4 = uid();
+  const c5 = uid();
+
+  return {
+    customers: [
+      {
+        id: c1,
+        name: 'Margaret Chen',
+        type: 'Residential',
+        phone: '0412 345 678',
+        email: 'margaret@example.com',
+        addressLine: '14 Mugga Way',
+        suburb: 'Red Hill',
+        notes: 'Two-storey, lots of glass. Dog in backyard.',
+        createdAt: todayISO(),
+      },
+      {
+        id: c2,
+        name: 'Blackwell Real Estate',
+        type: 'Commercial',
+        phone: '02 6100 1234',
+        email: 'ops@blackwell.example',
+        addressLine: '5/20 Bunda St',
+        suburb: 'Canberra City',
+        notes: 'Fortnightly shopfront + inspection cleans. Invoice monthly.',
+        createdAt: todayISO(),
+      },
+      {
+        id: c3,
+        name: 'James Patterson',
+        type: 'Residential',
+        phone: '0400 111 222',
+        email: 'jp@example.com',
+        addressLine: '3 Endeavour St',
+        suburb: 'Red Hill',
+        notes: 'Neighbour of Margaret — booked same day to save travel.',
+        createdAt: todayISO(),
+      },
+      {
+        id: c4,
+        name: 'Kingston Medical Centre',
+        type: 'Commercial',
+        phone: '02 6295 9999',
+        email: 'admin@kmc.example',
+        addressLine: '2 Giles St',
+        suburb: 'Kingston',
+        notes: 'Monthly exterior glass. Access before 8am only.',
+        createdAt: todayISO(),
+      },
+      {
+        id: c5,
+        name: 'Denman Prospect Builder Clean',
+        type: 'Commercial',
+        phone: '0433 777 888',
+        email: 'site@builder.example',
+        addressLine: 'Lot 42 Evrah St',
+        suburb: 'Denman Prospect',
+        notes: 'New build handover clean. One-off, high value.',
+        createdAt: todayISO(),
+      },
+    ],
+    jobs: [
+      {
+        id: uid(),
+        customerId: c1,
+        service: 'Window Cleaning',
+        scheduledDate: todayISO(),
+        price: 280,
+        status: 'scheduled',
+        recurrence: 'quarterly',
+        notes: 'Inside + out, screens.',
+        createdAt: todayISO(),
+      },
+      {
+        id: uid(),
+        customerId: c3,
+        service: 'Window Cleaning',
+        scheduledDate: todayISO(),
+        price: 190,
+        status: 'scheduled',
+        recurrence: 'biannual',
+        notes: '',
+        createdAt: todayISO(),
+      },
+      {
+        id: uid(),
+        customerId: c2,
+        service: 'Window Cleaning',
+        scheduledDate: addDays(todayISO(), 2),
+        price: 320,
+        status: 'scheduled',
+        recurrence: 'fortnightly',
+        notes: 'Shopfront glass + entry doors.',
+        createdAt: todayISO(),
+      },
+      {
+        id: uid(),
+        customerId: c4,
+        service: 'Window Cleaning',
+        scheduledDate: addDays(todayISO(), 5),
+        price: 260,
+        status: 'scheduled',
+        recurrence: 'monthly',
+        notes: 'Before 8am.',
+        createdAt: todayISO(),
+      },
+      {
+        id: uid(),
+        customerId: c5,
+        service: 'Construction Clean',
+        scheduledDate: addDays(todayISO(), 7),
+        price: 1450,
+        status: 'quoted',
+        recurrence: 'none',
+        notes: 'Full handover clean, all windows + tracks.',
+        createdAt: todayISO(),
+      },
+      {
+        id: uid(),
+        customerId: c1,
+        service: 'Gutter Cleaning',
+        scheduledDate: addDays(todayISO(), -20),
+        price: 240,
+        status: 'paid',
+        recurrence: 'none',
+        notes: '',
+        createdAt: addDays(todayISO(), -25),
+        completedAt: addDays(todayISO(), -20),
+      },
+      {
+        id: uid(),
+        customerId: c2,
+        service: 'Window Cleaning',
+        scheduledDate: addDays(todayISO(), -12),
+        price: 320,
+        status: 'invoiced',
+        recurrence: 'fortnightly',
+        notes: '',
+        createdAt: addDays(todayISO(), -14),
+        completedAt: addDays(todayISO(), -12),
+      },
+    ],
+  };
+};
